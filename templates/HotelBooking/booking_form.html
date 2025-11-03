@@ -1,0 +1,36 @@
+{% extends "HotelBooking/_base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h3>{{ title }}</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="mb-3">
+    {{ form.room.label_tag }} {{ form.room }} {{ form.room.errors }}
+  </div>
+  <div class="mb-3">
+    {{ form.guest_name.label_tag }} {{ form.guest_name }} {{ form.guest_name.errors }}
+  </div>
+  <div class="mb-3">
+    {{ form.guest_email.label_tag }} {{ form.guest_email }} {{ form.guest_email.errors }}
+  </div>
+  <div class="mb-3">
+    {{ form.guest_phone.label_tag }} {{ form.guest_phone }} {{ form.guest_phone.errors }}
+  </div>
+  <div class="mb-3">
+    {{ form.check_in.label_tag }} {{ form.check_in }} {{ form.check_in.errors }}
+  </div>
+  <div class="mb-3">
+    {{ form.check_out.label_tag }} {{ form.check_out }} {{ form.check_out.errors }}
+  </div>
+  <div class="mb-3">
+    {{ form.status.label_tag }} {{ form.status }} {{ form.status.errors }}
+  </div>
+  <div class="mb-3">
+    {{ form.notes.label_tag }} {{ form.notes }} {{ form.notes.errors }}
+  </div>
+
+  <button class="btn btn-primary" type="submit">Save</button>
+  <a class="btn btn-secondary" href="{% url 'hotel:booking_list' %}">Cancel</a>
+</form>
+{% endblock %}
